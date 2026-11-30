@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://1d6c13cspff3"]
+
+[ext_resource type="PackedScene" uid="uid://ca28g6b405f8" path="res://stage.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://b83ijljakwem4" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://cpo388woseb3v" path="res://UserInterface/ui.tscn" id="2_dwbse"]
+[ext_resource type="PackedScene" uid="uid://8kk56pl78f55" path="res://Scenes/Characters/player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://njiuy8ff2m4t" path="res://Scenes/Characters/opponent.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://v5e7gq8w1rso" path="res://Scenes/pause_menu.tscn" id="5_036b0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g88ww"]
+size = Vector2(6, 64)
+
+[node name="World" type="Node2D" unique_id=2052090754]
+script = ExtResource("1_tlwt5")
+
+[node name="UI" parent="." unique_id=140925633 instance=ExtResource("2_dwbse")]
+
+[node name="Stage" parent="." unique_id=373590736 instance=ExtResource("1_f3sb7")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=659658245]
+position = Vector2(50, 32)
+
+[node name="InvisibleWalls" type="Node2D" parent="Camera" unique_id=1898359322]
+
+[node name="LeftWall" type="StaticBody2D" parent="Camera/InvisibleWalls" unique_id=1994158955]
+position = Vector2(-50, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/InvisibleWalls/LeftWall" unique_id=1767249685]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_g88ww")
+
+[node name="RightWall" type="StaticBody2D" parent="Camera/InvisibleWalls" unique_id=1582163564]
+position = Vector2(-50, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/InvisibleWalls/RightWall" unique_id=700382132]
+position = Vector2(100, 32)
+shape = SubResource("RectangleShape2D_g88ww")
+
+[node name="ActorsContainer" type="Node2D" parent="." unique_id=1504605442]
+
+[node name="Player" parent="ActorsContainer" unique_id=636527205 node_paths=PackedStringArray("opponent") instance=ExtResource("2_fj7yv")]
+position = Vector2(26, 46)
+opponent = NodePath("../Opponent")
+damage = 4
+damage_power = 6
+duration_grounded = 5.0
+jump_intensity = 100.0
+knockback_intensity = 10.0
+knockdown_intensity = 10.0
+max_health = 30
+speed = 35.0
+
+[node name="Opponent" parent="ActorsContainer" unique_id=1797477383 node_paths=PackedStringArray("player") instance=ExtResource("4_aqk2v")]
+position = Vector2(66, 45)
+scale = Vector2(0.4, 0.4)
+player = NodePath("../Player")
+damage = 5
+max_health = 10
+speed = 35.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1753453881]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1841698450 instance=ExtResource("5_036b0")]
+texture_filter = 1
+
+[editable path="UI"]
+[editable path="UI/UIContainer/OpponentHealthbar2"]

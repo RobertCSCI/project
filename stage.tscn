@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ca28g6b405f8"]
+
+[ext_resource type="Texture2D" uid="uid://dmww7hjqa3v2p" path="res://street-background.png" id="1_6eo5e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g88ww"]
+size = Vector2(416, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vaahj"]
+
+[node name="Stage" type="Node2D" unique_id=373590736]
+texture_filter = 1
+
+[node name="Background" type="Node2D" parent="." unique_id=1714632468]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=290694891]
+texture = ExtResource("1_6eo5e")
+centered = false
+
+[node name="WorldColliders" type="Node2D" parent="." unique_id=964354697]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldColliders" unique_id=158526821]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldColliders/StaticBody2D" unique_id=304996764]
+position = Vector2(200, 27)
+shape = SubResource("RectangleShape2D_g88ww")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="WorldColliders" unique_id=2105493310]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldColliders/StaticBody2D2" unique_id=1677535043]
+position = Vector2(200, 59)
+shape = SubResource("RectangleShape2D_g88ww")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="WorldColliders" unique_id=392123493]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldColliders/StaticBody2D3" unique_id=411145657]
+position = Vector2(-6, 42)
+shape = SubResource("RectangleShape2D_vaahj")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="WorldColliders" unique_id=1755746755]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldColliders/StaticBody2D4" unique_id=12409536]
+position = Vector2(406, 42)
+shape = SubResource("RectangleShape2D_vaahj")
