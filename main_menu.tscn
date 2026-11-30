@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cdigmkydw0skd"]
+
+[ext_resource type="Script" uid="uid://dipd773op736k" path="res://Scenes/main_menu.gd" id="1_28flt"]
+
+[node name="MainMenu" type="Node2D" unique_id=901014476]
+script = ExtResource("1_28flt")

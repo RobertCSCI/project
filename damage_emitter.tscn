@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d35ehbs7qv2ke"]
+
+[node name="DamageEmitter" type="Area2D" unique_id=1402714560]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=452297255]
+debug_color = Color(0.77828574, 0.41553578, 0.3885299, 0.41960785)

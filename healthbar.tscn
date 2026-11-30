@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dybm7jgno6400"]
+
+[ext_resource type="Script" uid="uid://voj2noup0m2q" path="res://UserInterface/healthbar.gd" id="1_arnfu"]
+
+[node name="Healthbar" type="Control" unique_id=426911669]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 30.0
+offset_bottom = 4.0
+script = ExtResource("1_arnfu")
+
+[node name="WhiteBorder" type="ColorRect" parent="." unique_id=1951893855]
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 4.0
+scale = Vector2(30, 1)
+
+[node name="ContentBackground" type="ColorRect" parent="." unique_id=224621280]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 3.0
+scale = Vector2(28, 1)
+color = Color(0.37348962, 0.02655067, 0, 1)
+
+[node name="HealthGauge" type="ColorRect" parent="." unique_id=1854309213]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 3.0
+scale = Vector2(10, 1)
+color = Color(0.15140775, 0.5572891, 0, 1)
